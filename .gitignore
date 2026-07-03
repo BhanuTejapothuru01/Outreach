@@ -1,0 +1,12 @@
+# Dependency directories
+node_modules/
+
+# Local logs
+outreach_logs/
+
+# Environment variables
+.env
+
+# System files
+.DS_Store
+Thumbs.db
