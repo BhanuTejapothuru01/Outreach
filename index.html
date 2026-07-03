@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GROWXAI_OUTREACH_COMMAND</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton:wght@100..900&family=Space+Grotesk:wght@100..900&family=Space+Mono:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        .grain-texture {
+            background-image: url("https://www.transparenttextures.com/patterns/60-lines.png");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        .sticker-rotate-1 { transform: rotate(-2deg); }
+        .sticker-rotate-2 { transform: rotate(3deg); }
+        .custom-scrollbar::-webkit-scrollbar { width: 12px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f9f9f9; border-left: 4px solid #1b1b1b; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #a900a9; border: 2px solid #1b1b1b; }
+        
+        /* Hard Shadows */
+        .brutalist-shadow { box-shadow: 8px 8px 0px #000000; }
+        .brutalist-shadow-sm { box-shadow: 4px 4px 0px #000000; }
+        .active-press:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px #000000; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#ab3600",
+                        "surface-container-low": "#f3f3f3",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-tertiary-container": "#531500",
+                        "on-primary-container": "#510051",
+                        "secondary-container": "#38fe13",
+                        "background": "#f9f9f9",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#ff00ff",
+                        "outline": "#897083",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#a900a9",
+                        "surface-bright": "#f9f9f9",
+                        "on-secondary-fixed-variant": "#095300",
+                        "on-tertiary-fixed-variant": "#832700",
+                        "on-surface": "#1b1b1b",
+                        "inverse-primary": "#ffabf3",
+                        "tertiary-container": "#fc5d1d",
+                        "primary": "#a900a9",
+                        "on-tertiary-fixed": "#390c00",
+                        "secondary-fixed": "#79ff5b",
+                        "surface-container-highest": "#e2e2e2",
+                        "primary-fixed-dim": "#ffabf3",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container": "#eeeeee",
+                        "on-primary-fixed": "#380038",
+                        "secondary": "#106e00",
+                        "on-secondary-fixed": "#022100",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdbcf",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59c",
+                        "surface-dim": "#dadada",
+                        "on-secondary-container": "#107100",
+                        "primary-fixed": "#ffd7f5",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#dcbed4",
+                        "on-primary-fixed-variant": "#810081",
+                        "surface": "#f9f9f9",
+                        "inverse-surface": "#303030",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1b1b1b",
+                        "secondary-fixed-dim": "#2ae500",
+                        "on-surface-variant": "#564052",
+                        "surface-container-high": "#e8e8e8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "grid-margin": "24px",
+                        "border-width-standard": "2px",
+                        "border-width-thick": "4px",
+                        "stack-overlap": "-32px"
+                    },
+                    "fontFamily": {
+                        "label-mono": ["Space Mono"],
+                        "headline-xl": ["Anton"],
+                        "body-lg": ["Space Grotesk"],
+                        "headline-lg-mobile": ["Anton"],
+                        "body-md": ["Space Grotesk"],
+                        "headline-lg": ["Anton"]
+                    },
+                    "fontSize": {
+                        "label-mono": ["14px", {"lineHeight": "16px", "fontWeight": "700"}],
+                        "headline-xl": ["120px", {"lineHeight": "100px", "letterSpacing": "-0.04em", "fontWeight": "400"}],
+                        "body-lg": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["48px", {"lineHeight": "44px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["80px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-container selection:text-on-secondary-container overflow-x-hidden">
+<!-- Header Section -->
+<header class="w-full top-0 sticky z-50 bg-background border-b-border-width-thick border-on-background [box-shadow:8px_8px_0px_#000000] flex justify-between items-center px-grid-margin py-4">
+<div class="font-headline-lg text-headline-lg-mobile text-primary tracking-tighter uppercase">CHAOS_AGENCY</div>
+<div class="hidden md:flex gap-8 items-center">
+<nav class="flex gap-4">
+<a class="font-label-mono text-label-mono text-secondary-fixed bg-on-background px-4 py-2 hover:bg-secondary-container hover:text-on-secondary-container transition-transform hover:-translate-y-1" href="#">OUTREACH</a>
+<a class="font-label-mono text-label-mono text-on-background px-4 py-2 hover:bg-secondary-container hover:text-on-secondary-container transition-transform hover:-translate-y-1" href="#">ANALYTICS</a>
+<a class="font-label-mono text-label-mono text-on-background px-4 py-2 hover:bg-secondary-container hover:text-on-secondary-container transition-transform hover:-translate-y-1" href="#">CRM</a>
+</nav>
+<button class="bg-primary text-on-primary border-border-width-standard border-on-background font-label-mono text-label-mono px-6 py-2 brutalist-shadow-sm active-press uppercase">HIRE_US</button>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<main class="relative min-h-screen p-grid-margin grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- AI Assistant Floating Sticker -->
+<div class="fixed top-32 right-8 z-40 bg-secondary-container border-border-width-thick border-on-background p-4 brutalist-shadow sticker-rotate-2 max-w-[200px] hover:rotate-0 transition-transform cursor-help">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-mono text-xs font-bold uppercase">AI_ASSISTANT</span>
+</div>
+<p class="font-body-md text-xs leading-tight">I CAN OPTIMIZE YOUR SUBJECT LINE FOR 45% HIGHER OPEN RATES. JUST ASK.</p>
+</div>
+<!-- Left Column: Command Center -->
+<section class="md:col-span-8 flex flex-col gap-8">
+<!-- Channel Selection -->
+<div class="flex flex-col gap-4">
+<div class="font-headline-lg text-headline-lg-mobile text-on-background leading-none">CAMPAIGN_FLOW</div>
+<div class="flex border-border-width-thick border-on-background bg-on-background w-fit brutalist-shadow-sm">
+<button class="px-8 py-4 font-headline-lg-mobile text-secondary-fixed-dim bg-on-background active:bg-secondary-container active:text-on-secondary-container transition-colors uppercase border-r-border-width-thick border-on-background" id="btn-email" onclick="toggleChannel('email')">EMAIL</button>
+<button class="px-8 py-4 font-headline-lg-mobile text-on-background bg-primary-container hover:bg-secondary-container transition-colors uppercase" id="btn-whatsapp" onclick="toggleChannel('whatsapp')">WHATSAPP</button>
+</div>
+</div>
+<!-- Inputs -->
+<div class="flex flex-col gap-gutter bg-surface-container-high border-border-width-thick border-on-background p-8 brutalist-shadow relative overflow-hidden">
+<div class="grain-texture absolute inset-0"></div>
+<div class="grid grid-cols-1 gap-6 relative z-10">
+<div class="flex flex-col gap-2">
+<label id="label-recipient" class="font-label-mono text-label-mono uppercase">TARGET_RECIPIENT_IDENTITY</label>
+<input id="input-recipient" class="bg-secondary-container border-b-border-width-thick border-on-background font-headline-lg-mobile text-on-background focus:outline-none p-4 placeholder:text-on-secondary-container/50 uppercase" placeholder="tejapothuru94413@gmail.com" type="text" value="tejapothuru94413@gmail.com"/>
+</div>
+<div id="container-subject" class="flex flex-col gap-2 transition-all duration-300">
+<label class="font-label-mono text-label-mono uppercase">HOOK_SUBJECT_LINE</label>
+<input id="input-subject" class="bg-primary-container border-b-border-width-thick border-on-background font-headline-lg-mobile text-on-background focus:outline-none p-4 placeholder:text-on-primary-container/50 uppercase" placeholder="THE_FUTURE_OF_AI_IS_HERE_WAITING" type="text" value="THE_FUTURE_OF_AI_IS_HERE_WAITING"/>
+</div>
+</div>
+<!-- Rich Editor -->
+<div class="flex flex-col border-border-width-thick border-on-background mt-4 relative z-10">
+<div class="bg-on-background p-3 flex gap-4 text-secondary-fixed">
+<button class="material-symbols-outlined hover:text-white" onclick="event.preventDefault(); document.execCommand('bold')">format_bold</button>
+<button class="material-symbols-outlined hover:text-white" onclick="event.preventDefault(); document.execCommand('italic')">format_italic</button>
+<button class="material-symbols-outlined hover:text-white" onclick="event.preventDefault(); document.execCommand('insertUnorderedList')">format_list_bulleted</button>
+<button class="material-symbols-outlined hover:text-white" onclick="event.preventDefault(); showToast('DUMMY FILE ATTACHED', 'info')">attach_file</button>
+<div class="flex-grow"></div>
+<span class="font-label-mono text-xs self-center">UTF-8_MODE_ACTIVE</span>
+</div>
+<textarea id="input-content" class="w-full h-80 p-6 font-body-lg text-body-lg bg-surface border-none focus:ring-0 custom-scrollbar resize-none" placeholder="START_WRITING_YOUR_MANIFESTO_HERE...">Hi [Contact Name],
+
+Your current outreach systems are obsolete. GrowXAI provides the brute force necessary to penetrate the global market with surgical precision.
+
+Let's redefine chaos together.</textarea>
+</div>
+<div class="flex justify-end gap-4 mt-4">
+<button class="bg-background text-on-background border-border-width-standard border-on-background px-8 py-4 font-label-mono text-label-mono brutalist-shadow-sm active-press uppercase" onclick="showToast('DRAFT SAVED LOCALLY.', 'success')">SAVE_DRAFT</button>
+<button id="btn-launch" onclick="launchOutreach()" class="bg-primary text-on-primary border-border-width-standard border-on-background px-12 py-4 font-label-mono text-label-mono brutalist-shadow active-press uppercase flex items-center gap-2">
+<span>LAUNCH_OUTREACH</span>
+<span class="material-symbols-outlined">rocket_launch</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Right Column: Live Preview & Context -->
+<aside class="md:col-span-4 flex flex-col gap-gutter">
+<!-- Real Preview Box -->
+<div class="bg-on-background text-surface border-border-width-thick border-on-background brutalist-shadow min-h-[400px] flex flex-col relative overflow-hidden">
+<div class="bg-tertiary-container text-on-tertiary-container p-4 font-label-mono flex justify-between border-b-border-width-thick border-on-background">
+<span class="uppercase">REAL_PREVIEW</span>
+<span class="material-symbols-outlined">visibility</span>
+</div>
+<div id="preview-email" class="p-6 flex flex-col gap-4 font-body-md opacity-80 italic">
+<div class="border-l-4 border-primary-container pl-4">
+<p id="preview-email-to" class="text-secondary-fixed-dim uppercase text-xs mb-1">To: tejapothuru94413@gmail.com</p>
+<p id="preview-email-subject" class="text-white font-bold mb-4">Subject: THE_FUTURE_OF_AI_IS_HERE_WAITING</p>
+<div id="preview-email-content" class="whitespace-pre-wrap font-body-md mt-4 text-white">Hi [Contact Name],
+
+Your current outreach systems are obsolete. GrowXAI provides the brute force necessary to penetrate the global market with surgical precision.
+
+Let's redefine chaos together.</div>
+<div class="mt-8 border-t border-surface/20 pt-4 text-xs text-white/60">
+<p>Best regards,</p>
+<p class="text-primary-fixed-dim">TEAM_GROWXAI</p>
+</div>
+</div>
+</div>
+<div id="preview-whatsapp" class="hidden flex flex-col flex-grow text-on-surface">
+<div class="bg-secondary-container text-on-secondary-container p-3 font-label-mono border-b border-on-background flex items-center gap-3">
+<div class="w-8 h-8 bg-on-background text-secondary-fixed-dim flex items-center justify-center font-bold text-sm">WA</div>
+<div class="flex flex-col">
+<span id="preview-wa-to" class="text-xs font-bold font-label-mono">+91 81433 21769</span>
+<span class="text-[9px] text-on-secondary-container/80 tracking-widest font-label-mono">ONLINE</span>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-3 flex-grow overflow-y-auto max-h-[320px] bg-[#111111] min-h-[300px]">
+<div class="bg-surface-container-highest text-on-surface border border-on-background p-2 text-center text-[10px] font-label-mono uppercase">
+🔒 Messages are end-to-end encrypted. No database stores them.
+</div>
+<div class="bg-secondary-container text-on-secondary-container border-2 border-on-background p-3 self-end max-w-[85%] brutalist-shadow-sm flex flex-col">
+<pre id="preview-wa-content" class="font-body-md whitespace-pre-wrap text-sm leading-tight">Your message here...</pre>
+<span class="text-[9px] font-label-mono self-end mt-1 opacity-70">12:28 PM ✓✓</span>
+</div>
+</div>
+</div>
+<!-- Background Image Decoration -->
+<div class="absolute bottom-0 right-0 opacity-20 pointer-events-none">
+<span class="material-symbols-outlined" style="font-size: 200px;">webhook</span>
+</div>
+</div>
+<!-- Bento Card: Performance Stats -->
+<div class="bg-secondary-container border-border-width-thick border-on-background p-6 brutalist-shadow sticker-rotate-1">
+<div class="font-headline-lg-mobile leading-none mb-4 uppercase">STATS_DUMP</div>
+<div class="space-y-4">
+<div class="flex justify-between items-end border-b-border-width-standard border-on-background pb-1">
+<span class="font-label-mono text-xs uppercase">DELIVERABILITY</span>
+<span class="font-headline-lg-mobile text-2xl">99.8%</span>
+</div>
+<div class="flex justify-between items-end border-b-border-width-standard border-on-background pb-1">
+<span class="font-label-mono text-xs uppercase">CLICK_RATE</span>
+<span class="font-headline-lg-mobile text-2xl">12.4%</span>
+</div>
+<div class="flex justify-between items-end border-b-border-width-standard border-on-background pb-1">
+<span class="font-label-mono text-xs uppercase">REPLY_RATIO</span>
+<span class="font-headline-lg-mobile text-2xl">8.1%</span>
+</div>
+</div>
+</div>
+<!-- Graphic Card -->
+<div class="relative h-64 border-border-width-thick border-on-background brutalist-shadow overflow-hidden group">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A gritty, high-contrast black and white photograph of a dense server room with neon pink and green laser wires crisscrossing through the dark aisles. The mood is high-energy, brutalist, and technologically maximalist. Sharp angles and aggressive shadows create a sense of power and speed." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDl8b-xJ1E0lOPiIkGSz3QAGOFpsJH5Or0nS9ScFXsMP9KK-OlYu1483iEM7QLDqAoF7mxIeg55K6NFAA8hLTv8lZhMI2aEklMPFxDIMRADg7ExXpzr3kSqZKbP8yaT-G0IKFbNX1KPJoromqcWd6L9p97bxIIr3aoL4ah3XwXXkANtC_0dlkt--N83FOKn74FOXBviNLPKSkO4hEV5s_ymfiJltxMy4Kq5HVHcHd5FfVFm4VULn00op88x91bhvnjTisdNsO5VIL8')"></div>
+<div class="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
+<div class="absolute top-4 left-4 bg-on-background text-primary-container p-2 font-label-mono text-xs uppercase brutalist-shadow-sm">NETWORK_READY</div>
+</div>
+</aside>
+</main>
+<!-- Content Overlap Section -->
+<section class="w-full px-grid-margin mt-stack-overlap relative z-20 pb-20">
+<div class="bg-primary border-border-width-thick border-on-background p-12 brutalist-shadow flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="max-w-2xl">
+<h2 class="font-headline-xl text-headline-lg-mobile md:text-headline-xl text-on-primary uppercase leading-[0.8]">GROW_OR_DIE</h2>
+<p class="font-body-lg text-on-primary mt-6">Our algorithms don't sleep. They hunt. Every lead is an opportunity for dominance. Every message is a weapon of persuasion.</p>
+</div>
+<button class="bg-secondary-container text-on-secondary-container border-border-width-thick border-on-background px-16 py-8 font-headline-lg-mobile brutalist-shadow active-press uppercase">UPGRADE_NOW</button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full relative mt-stack-overlap bg-primary-container border-t-border-width-thick border-on-background p-grid-margin flex flex-col space-y-8">
+<div class="font-headline-xl text-headline-lg-mobile text-on-primary-container uppercase break-all leading-none">CHAOS_CORP_GLOBAL_COMMAND</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="flex flex-col gap-2">
+<span class="font-label-mono text-sm border-b-2 border-on-primary-container w-fit uppercase">SOCIALS</span>
+<a class="font-label-mono text-on-primary-container hover:text-secondary-fixed hover:skew-x-6 transition-all uppercase" href="#">INSTAGRAM</a>
+<a class="font-label-mono text-on-primary-container hover:text-secondary-fixed hover:skew-x-6 transition-all uppercase" href="#">BEHANCE</a>
+<a class="font-label-mono text-on-primary-container hover:text-secondary-fixed hover:skew-x-6 transition-all uppercase" href="#">DRIBBBLE</a>
+<a class="font-label-mono text-on-primary-container hover:text-secondary-fixed hover:skew-x-6 transition-all uppercase" href="#">TWITTER</a>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-mono text-sm border-b-2 border-on-primary-container w-fit uppercase">LEGAL</span>
+<a class="font-label-mono text-on-primary-container hover:text-secondary-fixed hover:skew-x-6 transition-all uppercase" href="#">PRIVACY_POLICY</a>
+<a class="font-label-mono text-on-primary-container hover:text-secondary-fixed hover:skew-x-6 transition-all uppercase" href="#">TERMS_OF_SERVICE</a>
+</div>
+<div class="col-span-2 flex flex-col items-end justify-end">
+<div class="text-right">
+<p class="font-label-mono text-on-primary-container uppercase">©2024 CHAOS_CORP_ALL_RIGHTS_RESERVED</p>
+<p class="font-label-mono text-on-primary-container/60 text-xs mt-2">VERSION_4.0.2_STABLE_BUILD</p>
+</div>
+</div>
+</div>
+</footer>
+<!-- Toast Container -->
+<div id="toast-container" class="fixed bottom-8 right-8 z-50 flex flex-col gap-4 max-w-sm"></div>
+
+<script>
+        let activeChannel = 'email';
+        const DEFAULT_EMAIL = 'tejapothuru94413@gmail.com';
+        const DEFAULT_WHATSAPP = '8143321769';
+
+        const btnEmail = document.getElementById('btn-email');
+        const btnWhatsapp = document.getElementById('btn-whatsapp');
+        const inputRecipient = document.getElementById('input-recipient');
+        const containerSubject = document.getElementById('container-subject');
+        const inputSubject = document.getElementById('input-subject');
+        const inputContent = document.getElementById('input-content');
+
+        const previewEmail = document.getElementById('preview-email');
+        const previewWhatsapp = document.getElementById('preview-whatsapp');
+
+        const previewEmailTo = document.getElementById('preview-email-to');
+        const previewEmailSubject = document.getElementById('preview-email-subject');
+        const previewEmailContent = document.getElementById('preview-email-content');
+
+        const previewWATo = document.getElementById('preview-wa-to');
+        const previewWAContent = document.getElementById('preview-wa-content');
+
+        function toggleChannel(channel) {
+            activeChannel = channel;
+            if (channel === 'email') {
+                btnEmail.classList.add('bg-on-background', 'text-secondary-fixed-dim');
+                btnEmail.classList.remove('bg-primary-container', 'text-on-background');
+                btnWhatsapp.classList.add('bg-primary-container', 'text-on-background');
+                btnWhatsapp.classList.remove('bg-on-background', 'text-secondary-fixed-dim');
+
+                inputRecipient.placeholder = 'tejapothuru94413@gmail.com';
+                if (!inputRecipient.value || inputRecipient.value === DEFAULT_WHATSAPP) {
+                    inputRecipient.value = DEFAULT_EMAIL;
+                }
+
+                containerSubject.style.display = 'flex';
+                previewEmail.classList.remove('hidden');
+                previewWhatsapp.classList.add('hidden');
+            } else {
+                btnWhatsapp.classList.add('bg-on-background', 'text-secondary-fixed-dim');
+                btnWhatsapp.classList.remove('bg-primary-container', 'text-on-background');
+                btnEmail.classList.add('bg-primary-container', 'text-on-background');
+                btnEmail.classList.remove('bg-on-background', 'text-secondary-fixed-dim');
+
+                inputRecipient.placeholder = '8143321769';
+                if (!inputRecipient.value || inputRecipient.value === DEFAULT_EMAIL) {
+                    inputRecipient.value = DEFAULT_WHATSAPP;
+                }
+
+                containerSubject.style.display = 'none';
+                previewEmail.classList.add('hidden');
+                previewWhatsapp.classList.remove('hidden');
+            }
+            updatePreview();
+        }
+
+        function updatePreview() {
+            const recipient = inputRecipient.value || (activeChannel === 'email' ? DEFAULT_EMAIL : DEFAULT_WHATSAPP);
+            const subject = inputSubject.value || 'THE_FUTURE_OF_AI_IS_HERE_WAITING';
+            const content = inputContent.value || '';
+
+            if (activeChannel === 'email') {
+                previewEmailTo.textContent = `To: ${recipient}`;
+                previewEmailSubject.textContent = `Subject: ${subject}`;
+                previewEmailContent.textContent = content;
+            } else {
+                let displayPhone = recipient;
+                if (/^\d{10}$/.test(recipient)) {
+                    displayPhone = `+91 ${recipient.slice(0, 5)} ${recipient.slice(5)}`;
+                } else if (/^\d+$/.test(recipient) && !recipient.startsWith('+')) {
+                    displayPhone = `+${recipient}`;
+                }
+                previewWATo.textContent = displayPhone;
+                previewWAContent.textContent = content;
+            }
+        }
+
+        async function launchOutreach() {
+            const recipient = inputRecipient.value.trim();
+            const content = inputContent.value.trim();
+
+            if (!recipient) {
+                showToast('ERROR: RECIPIENT IDENTITY IS REQUIRED.', 'error');
+                return;
+            }
+            if (!content) {
+                showToast('ERROR: MANIFESTO CONTENT CANNOT BE EMPTY.', 'error');
+                return;
+            }
+
+            if (activeChannel === 'email') {
+                if (!validateEmail(recipient)) {
+                    showToast('ERROR: INVALID RECIPIENT EMAIL ADDRESS.', 'error');
+                    return;
+                }
+                const subject = inputSubject.value.trim();
+                
+                // Check if user is on mobile
+                const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+                let emailUrl = '';
+                
+                if (isMobile) {
+                    emailUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(content)}`;
+                } else {
+                    emailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${recipient}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(content)}`;
+                }
+                
+                window.open(emailUrl, '_blank');
+                showToast('REDIRECTING TO GMAIL / MAIL COMPOSER...', 'success');
+
+                // Fire-and-forget log call to the backend local server
+                fetch('/api/send-email', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ to: recipient, subject, content })
+                }).then(res => res.json())
+                  .then(data => {
+                      if (data.success) {
+                          console.log(`[Local Server Logged] ${data.message} (${data.logFile})`);
+                      }
+                  }).catch(err => {
+                      console.warn('[Local Server Logged Offline] Backend log failed', err);
+                  });
+            } else {
+                const cleanPhone = recipient.replace(/\D/g, '');
+                if (cleanPhone.length < 8) {
+                    showToast('ERROR: INVALID PHONE NUMBER.', 'error');
+                    return;
+                }
+                let finalPhone = cleanPhone;
+                if (cleanPhone.length === 10) {
+                    finalPhone = '91' + cleanPhone;
+                }
+
+                const waUrl = `https://api.whatsapp.com/send?phone=${finalPhone}&text=${encodeURIComponent(content)}`;
+                
+                window.open(waUrl, '_blank');
+                showToast('REDIRECTING TO WHATSAPP...', 'success');
+
+                // Fire-and-forget log call to the backend local server
+                fetch('/api/send-whatsapp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ phone: finalPhone, content })
+                }).then(res => res.json())
+                  .then(data => {
+                      if (data.success) {
+                          console.log(`[Local Server Logged] ${data.message} (${data.logFile})`);
+                      }
+                  }).catch(err => {
+                      console.warn('[Local Server Logged Offline] Backend log failed', err);
+                  });
+            }
+        }
+
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = 'p-4 border-2 border-on-background brutalist-shadow-sm font-label-mono text-xs uppercase flex justify-between items-center gap-4 transition-all duration-300 transform translate-x-full opacity-0 max-w-sm';
+
+            if (type === 'success') {
+                toast.className += ' bg-secondary-container text-on-secondary-container';
+            } else if (type === 'error') {
+                toast.className += ' bg-error-container text-on-error-container';
+            } else if (type === 'warning') {
+                toast.className += ' bg-tertiary-container text-on-tertiary-container';
+            } else {
+                toast.className += ' bg-primary-container text-on-primary-container';
+            }
+
+            toast.innerHTML = `
+                <span>${message}</span>
+                <button class="font-bold border-l border-current pl-2 hover:scale-110 active:scale-95 transition-transform" onclick="this.parentElement.remove()">X</button>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-x-full', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            inputRecipient.addEventListener('input', updatePreview);
+            inputSubject.addEventListener('input', updatePreview);
+            inputContent.addEventListener('input', updatePreview);
+            
+            toggleChannel('email');
+        });
+
+        setInterval(() => {
+            document.querySelectorAll('.sticker-rotate-1, .sticker-rotate-2').forEach(sticker => {
+                const drift = (Math.random() * 4 - 2).toFixed(1);
+                sticker.style.transform = `rotate(${drift}deg)`;
+            });
+        }, 3000);
+    </script>
+</body></html>
