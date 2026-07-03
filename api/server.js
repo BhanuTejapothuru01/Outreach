@@ -13,8 +13,8 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve static assets from the current directory
-app.use(express.static(__dirname));
+// Serve static assets from the parent directory (project root)
+app.use(express.static(path.join(__dirname, '..')));
 
 // Ensure outreach logs directory exists (using /tmp on Vercel to avoid Read-Only Filesystem error)
 const LOGS_DIR = process.env.VERCEL 
