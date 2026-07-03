@@ -162,7 +162,7 @@
 <div class="grid grid-cols-1 gap-6 relative z-10">
 <div class="flex flex-col gap-2">
 <label id="label-recipient" class="font-label-mono text-label-mono uppercase">TARGET_RECIPIENT_IDENTITY</label>
-<input id="input-recipient" class="bg-secondary-container border-b-border-width-thick border-on-background font-headline-lg-mobile text-on-background focus:outline-none p-4 placeholder:text-on-secondary-container/50 uppercase" placeholder="tejapothuru94413@gmail.com" type="text" value="tejapothuru94413@gmail.com"/>
+<input id="input-recipient" class="bg-secondary-container border-b-border-width-thick border-on-background font-headline-lg-mobile text-on-background focus:outline-none p-4 placeholder:text-on-secondary-container/50 uppercase" placeholder="CEO@UNIVERSE.COM" type="text"/>
 </div>
 <div id="container-subject" class="flex flex-col gap-2 transition-all duration-300">
 <label class="font-label-mono text-label-mono uppercase">HOOK_SUBJECT_LINE</label>
@@ -305,8 +305,6 @@ Let's redefine chaos together.</div>
 
 <script>
         let activeChannel = 'email';
-        const DEFAULT_EMAIL = 'tejapothuru94413@gmail.com';
-        const DEFAULT_WHATSAPP = '8143321769';
 
         const btnEmail = document.getElementById('btn-email');
         const btnWhatsapp = document.getElementById('btn-whatsapp');
@@ -333,10 +331,7 @@ Let's redefine chaos together.</div>
                 btnWhatsapp.classList.add('bg-primary-container', 'text-on-background');
                 btnWhatsapp.classList.remove('bg-on-background', 'text-secondary-fixed-dim');
 
-                inputRecipient.placeholder = 'tejapothuru94413@gmail.com';
-                if (!inputRecipient.value || inputRecipient.value === DEFAULT_WHATSAPP) {
-                    inputRecipient.value = DEFAULT_EMAIL;
-                }
+                inputRecipient.placeholder = 'CEO@UNIVERSE.COM';
 
                 containerSubject.style.display = 'flex';
                 previewEmail.classList.remove('hidden');
@@ -347,10 +342,7 @@ Let's redefine chaos together.</div>
                 btnEmail.classList.add('bg-primary-container', 'text-on-background');
                 btnEmail.classList.remove('bg-on-background', 'text-secondary-fixed-dim');
 
-                inputRecipient.placeholder = '8143321769';
-                if (!inputRecipient.value || inputRecipient.value === DEFAULT_EMAIL) {
-                    inputRecipient.value = DEFAULT_WHATSAPP;
-                }
+                inputRecipient.placeholder = 'e.g. 918143321769';
 
                 containerSubject.style.display = 'none';
                 previewEmail.classList.add('hidden');
@@ -360,7 +352,7 @@ Let's redefine chaos together.</div>
         }
 
         function updatePreview() {
-            const recipient = inputRecipient.value || (activeChannel === 'email' ? DEFAULT_EMAIL : DEFAULT_WHATSAPP);
+            const recipient = inputRecipient.value || (activeChannel === 'email' ? 'CEO@UNIVERSE.COM' : '');
             const subject = inputSubject.value || 'THE_FUTURE_OF_AI_IS_HERE_WAITING';
             const content = inputContent.value || '';
 
@@ -369,7 +361,7 @@ Let's redefine chaos together.</div>
                 previewEmailSubject.textContent = `Subject: ${subject}`;
                 previewEmailContent.textContent = content;
             } else {
-                let displayPhone = recipient;
+                let displayPhone = recipient || 'PHONE_NUMBER';
                 if (/^\d{10}$/.test(recipient)) {
                     displayPhone = `+91 ${recipient.slice(0, 5)} ${recipient.slice(5)}`;
                 } else if (/^\d+$/.test(recipient) && !recipient.startsWith('+')) {
