@@ -16,10 +16,13 @@ app.use(express.urlencoded({ extended: true }));
 // Serve static assets from the current directory
 app.use(express.static(__dirname));
 
-// Ensure outreach logs directory exists
-const LOGS_DIR = path.join(__dirname, 'outreach_logs');
+// Ensure outreach logs directory exists (using /tmp on Vercel to avoid Read-Only Filesystem error)
+const LOGS_DIR = process.env.VERCEL 
+  ? path.join('/tmp', 'outreach_logs') 
+  : path.join(__dirname, 'outreach_logs');
+
 if (!fs.existsSync(LOGS_DIR)) {
-  fs.mkdirSync(LOGS_DIR);
+  fs.mkdirSync(LOGS_DIR, { recursive: true });
 }
 
 // Helper to sanitize filename
@@ -124,11 +127,15 @@ app.post('/api/send-whatsapp', (req, res) => {
   });
 });
 
-// Start Server
-app.listen(PORT, () => {
-  console.log(`=================================================`);
-  console.log(`🚀 GROWXAI COMMAND CENTER SERVER RUNNING`);
-  console.log(`🔗 Local Address: http://localhost:${PORT}`);
-  console.log(`📂 Logs directory: ${LOGS_DIR}`);
-  console.log(`=================================================`);
-});
+// Start Server only if not running inside Vercel Serverless environment
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`=================================================`);
+    console.log(`🚀 GROWXAI COMMAND CENTER SERVER RUNNING`);
+    console.log(`🔗 Local Address: http://localhost:${PORT}`);
+    console.log(`📂 Logs directory: ${LOGS_DIR}`);
+    console.log(`=================================================`);
+  });
+}
+
+module.exports = app;
